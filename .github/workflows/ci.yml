@@ -10,6 +10,9 @@ on:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    env:
+      # 避免环境变量导致 npm 省略 devDependencies
+      NODE_ENV: development
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,7 +24,8 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        # 显式安装开发依赖，确保测试工具（如 vitest）可用
+        run: npm ci --include=dev
 
       - name: Run tests
         run: npm test
