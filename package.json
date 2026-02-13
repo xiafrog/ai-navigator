@@ -8,10 +8,12 @@
     "dev": "node ./scripts/build.mjs --watch",
     "test": "vitest run --environment jsdom"
   },
-  "devDependencies": {
+  "dependencies": {
     "esbuild": "^0.25.0",
-    "typescript": "^5.7.3",
     "vitest": "^2.1.8",
     "jsdom": "^25.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
   }
 }
