@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞反馈
+    url: https://github.com/xiafrog/ai-navigator/security/advisories/new
+    about: 请通过安全通道提交漏洞，不要公开披露细节
