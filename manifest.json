@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI Navigator",
+  "description": "在 ChatGPT 与 Gemini 对话页快速跳转到历史提问位置。",
+  "version": "0.1.0",
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["dist/content.js"],
+      "css": ["dist/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

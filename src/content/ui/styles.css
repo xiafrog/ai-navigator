@@ -1,0 +1,153 @@
+.ai-nav-root {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  z-index: 2147483640;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.ai-nav-toggle {
+  pointer-events: auto;
+  border: none;
+  border-radius: 999px;
+  background: #1677ff;
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 119, 255, 0.28);
+}
+
+.ai-nav-toggle:hover {
+  background: #0958d9;
+}
+
+.ai-nav-panel {
+  pointer-events: auto;
+  width: 320px;
+  max-height: 62vh;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #d9e6ff;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  display: none;
+}
+
+.ai-nav-root[data-expanded="true"] .ai-nav-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-nav-header {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid #eef3ff;
+}
+
+.ai-nav-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.ai-nav-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #5b6b8a;
+}
+
+.ai-nav-body {
+  padding: 10px;
+  overflow: auto;
+}
+
+.ai-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-nav-item-button {
+  width: 100%;
+  border: 1px solid #d7e3ff;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #1d2c4f;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 10px 11px;
+  cursor: pointer;
+}
+
+.ai-nav-item-button:hover {
+  border-color: #9cb7ff;
+  background: #eef4ff;
+}
+
+.ai-nav-item-button.is-active {
+  border-color: #1677ff;
+  background: #e8f1ff;
+  color: #0c3a9c;
+}
+
+.ai-nav-empty {
+  font-size: 13px;
+  color: #445275;
+}
+
+.ai-nav-refresh {
+  margin-top: 10px;
+  border: 1px solid #9cb7ff;
+  background: #ffffff;
+  color: #1548b4;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ai-nav-refresh:hover {
+  background: #f3f7ff;
+}
+
+.ai-nav-target-flash {
+  animation: ai-nav-highlight 1.2s ease;
+}
+
+@keyframes ai-nav-highlight {
+  0% {
+    outline: 0 solid rgba(22, 119, 255, 0);
+    background-color: transparent;
+  }
+  25% {
+    outline: 3px solid rgba(22, 119, 255, 0.35);
+    background-color: rgba(22, 119, 255, 0.08);
+  }
+  100% {
+    outline: 0 solid rgba(22, 119, 255, 0);
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ai-nav-root {
+    right: 10px;
+  }
+
+  .ai-nav-panel {
+    width: 280px;
+    max-height: 56vh;
+  }
+}
+
