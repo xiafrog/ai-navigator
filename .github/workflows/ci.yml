@@ -11,8 +11,10 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     env:
-      # 避免环境变量导致 npm 省略 devDependencies
+      # 明确使用开发环境，避免安装阶段省略开发依赖
       NODE_ENV: development
+      # 强制不要忽略开发依赖（部分环境会全局设置 omit=dev）
+      NPM_CONFIG_PRODUCTION: "false"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,11 +26,16 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        # 显式安装开发依赖，确保测试工具（如 vitest）可用
+        # 显式安装开发依赖，确保测试工具可用
         run: npm ci --include=dev
 
       - name: Run tests
-        run: npm test
+        run: |
+          # 若运行环境仍未安装测试依赖，则进行一次无锁文件兜底安装
+          if [ ! -x node_modules/.bin/vitest ]; then
+            npm install --no-save vitest@2.1.8 jsdom@25.0.1
+          fi
+          npm test
 
       - name: Build extension
         run: npm run build
